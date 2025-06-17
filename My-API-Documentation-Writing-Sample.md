@@ -41,6 +41,7 @@ End-point for this operation: '{{baseUrl}}/v1/balance'
 Response will return standard codes
 
 response CODE 200 OK
+response Code 400 Bad Request
 
 {
     "object": "balance",
@@ -64,5 +65,9 @@ response CODE 200 OK
 
 
 
+### Parameters
+
+
+'expand[0]' - this is when you should use it, type, otional/mandatory; do we have prefixed values; enter an example...
 
 
