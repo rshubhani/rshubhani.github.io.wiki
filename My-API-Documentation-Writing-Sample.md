@@ -1,8 +1,18 @@
 This is the API technical writing samples 
 
-# Sample Stripe API Documentation
+Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
+
+
+# Sample GharbySR API Documentation
 ## Introduction
- --> what is stripe: what is API all about; use this API fofr ... finance managemnt of online stores....
+ --> what is GharbySR 
+
+
+
+
+
+
+: what is API all about; use this API fofr ... finance managemnt of online stores....
 
 ## How to connect to stripe api
 ...to connect to stripe api, you need to use https://api.stripe.com base url
