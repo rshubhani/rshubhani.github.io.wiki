@@ -42,15 +42,14 @@ Currently, the GharbySR API does not require authentication for accessing public
 
 ### Authentication Simulation
 The '/admin/reports' endpoint simulates and admin-only route using an API key. Clients must include the below header: 
-
-'''X-API-Key: your-api-key-here'''
+'X-API-Key: your-api-key-here'
 > Note: This is for documentation purposes only — no real validation occurs.
 
 ## GharbySR Endpoints
 
 | S.No | Endpoints | Description | Codes | Response | 
 |------|-----------|-------------|-------|----------|
-| 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
+| 1 | 'GET' / products | Returns a list of available ceramic mugs | '200 OK' | Products returned successfully |
 
 ### Response Example
 <pre>
@@ -67,7 +66,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
-| 2 | POST/ orders | Submit orders for pickup or delivery |
+| 2 | 'POST'/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
 <pre>
@@ -85,9 +84,9 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| POST/ orders | Submit orders for pickup or delivery | 201 Created| Order placed successfully |
-| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields like emails or items |
-| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Something went wrong on the server |
+| 'POST'/ orders | Submit orders for pickup or delivery | '201' Created| Order placed successfully |
+| 'POST'/ orders | Submit orders for pickup or delivery | '400' Bad Request | Missing required fields like emails or items |
+| 'POST'/ orders | Submit orders for pickup or delivery | '500' Internal Server Error | Something went wrong on the server |
 
 ### Response Example
 <pre>
@@ -99,7 +98,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
-| 3 | POST/ contact| Submit a contact inquiry |
+| 3 | 'POST'/ contact| Submit a contact inquiry |
 
 ### Request Body
 <pre>
@@ -113,9 +112,9 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| POST/ orders | Submit orders for pickup or delivery | 201 Created| Message received successfully |
-| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
-| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
+| 'POST'/ orders | Submit orders for pickup or delivery | '201' Created| Message received successfully |
+| 'POST'/ orders | Submit orders for pickup or delivery | '400' Bad Request | Missing required fields |
+| 'POST'/ orders | Submit orders for pickup or delivery | '500' Internal Server Error | Failed to submit |
 
 ### Response Example
 <pre>
