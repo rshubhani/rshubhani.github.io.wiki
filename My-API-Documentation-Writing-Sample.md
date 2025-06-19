@@ -1,6 +1,11 @@
 This is the API technical writing samples. 
 Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
+## Table of Contents
+
+- [Introduction](#Introduction)
+
+
 
 # Sample GharbySR API Documentation
 ## Introduction
@@ -8,6 +13,8 @@ Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic 
 
 This document outlines the Ghar by SR website API, which supports the functionality of their online storefront.
 
+
+## Features covered in the API document
 
 ## How to connect to the Ghar By SR API? 
  
@@ -26,7 +33,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 
 ## GharbySR Endpoints
 
-| **S.No** | **Endpoints** | **Description** | **Codes** | **Response** | 
+| S.No | Endpoints | Description | Codes | Response | 
 |------|-----------|-------------|-------|----------|
 | 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
