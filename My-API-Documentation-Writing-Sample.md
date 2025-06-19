@@ -161,9 +161,11 @@ components:
           type: integer
         description:
           type: string
+</pre>
 
 Then reused using:
 
+<pre>
 $ref: '#/components/schemas/Product' 
 </pre>
 
@@ -201,9 +203,11 @@ components:
         status: 400
         error: "Bad Request"
         message: "Missing required field: email"
+</pre>
 
 And then reused like this:
 
+<pre>
 responses:
   '400':
     description: Bad Request
