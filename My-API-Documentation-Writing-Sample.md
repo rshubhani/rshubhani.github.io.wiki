@@ -7,7 +7,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 ## Introduction
 Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic mugs and dinnerware. All products are sold exclusively through their online store, where customers can place orders and get real-time shipping updates. The company offers free delivery within Toronto and ships across Canada for a small fee.
 
-This document outlines the *Ghar by SR website API*, which supports the functionality of their online storefront.
+This document outlines the Ghar by SR website API, which supports the functionality of their online storefront.
 
 
 ## How to connect to the Ghar By SR API? 
@@ -42,7 +42,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
-| 1 | POST/ orders | Submit orders for pickup or delivery |
+| 2 | POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
 {
@@ -68,55 +68,29 @@ Currently, the GharbySR API does not require authentication for accessing public
   "orderId": 12345
 }
 
+| S.No | Endpoints | Description |
+|------|-----------|-------------|
+| 3 | POST/ contact| Submit a contact inquiry |
 
-
-## request and responses of strip api
-
-what requests you use
-
-what can  you expect as a response.
-
-## Funcaionality
-
-what you can do with this api?
-
-As a developer using strip api you can :
-
--  check the balance of the credit card
-
-'GET' operation is possible for this request
-End-point for this operation: '{{baseUrl}}/v1/balance'
-
-Response will return standard codes
-
-response CODE 200 OK
-response Code 400 Bad Request
-
+### Request Body
 {
-    "object": "balance",
-    "available": [
-        {
-            "amount": 0,
-            "currency": "cad",
-            "source_types": {
-                "card": 0
-            }
-        }
-    ],
-    "livemode": false,
-    "pending": [
-        {
-            "amount": 0,
-            "currency": "cad",
-            "source_types": {
-                "card": 0
-            }
+  "name": "John Doe",
+  "email": "john@example.com",
+  "message": "Do you do custom mug designs?"
+}
 
 
+| Endpoints | Description | Codes | Response | 
+|-----------|-------------|-------|----------|
+| POST/ orders | Submit orders for pickup or delivery | 201 Created| Message received successfully |
+| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
+| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
 
-### Parameters
+### Response Example
+{
+  "message": "Thanks for contacting us. We’ll get back to you soon!"
+}
 
 
-'expand[0]' - this is when you should use it, type, otional/mandatory; do we have prefixed values; enter an example...
 
 
