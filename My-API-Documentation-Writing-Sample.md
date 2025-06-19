@@ -47,6 +47,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 | 2 | POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
+<pre>
 {
   "customerName": "Sarah Mistry",
   "email": "sarah@example.com",
@@ -57,6 +58,7 @@ Currently, the GharbySR API does not require authentication for accessing public
   ],
   "deliveryMethod": "pickup"
 }
+</pre>
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
@@ -65,21 +67,25 @@ Currently, the GharbySR API does not require authentication for accessing public
 | POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Something went wrong on the server |
 
 ### Response Example
+<pre>
 {
   "message": "Order placed successfully",
   "orderId": 12345
 }
+</pre>
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
 | 3 | POST/ contact| Submit a contact inquiry |
 
 ### Request Body
+<pre>
 {
   "name": "John Doe",
   "email": "john@example.com",
   "message": "Do you do custom mug designs?"
 }
+</pre>
 
 
 | Endpoints | Description | Codes | Response | 
@@ -89,9 +95,11 @@ Currently, the GharbySR API does not require authentication for accessing public
 | POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
 
 ### Response Example
+<pre>
 {
   "message": "Thanks for contacting us. We’ll get back to you soon!"
 }
+</pre>
 
 
 
