@@ -54,12 +54,13 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 | GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 401 Unauthorized| Missing or invalid API key|
 
 ### Error Response
+<pre>
 {
   "status": 401,
   "error": "Unauthorized",
   "message": "Missing or invalid API key"
 }
-
+</pre>
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
