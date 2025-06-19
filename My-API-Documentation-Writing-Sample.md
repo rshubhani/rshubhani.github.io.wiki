@@ -1,5 +1,4 @@
-This is the API technical writing samples 
-
+This is the API technical writing samples. 
 Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
 
@@ -12,12 +11,14 @@ This document outlines the Ghar by SR website API, which supports the functional
 
 ## How to connect to the Ghar By SR API? 
  
-The GharbySR API is accessible via HTTPS at the below base URL: https://api.mymugshop.ca
-You can interact with API using any standard HTTP client (such as Postman and Swagger). 
+The GharbySR API is accessible via HTTPS at the below base URL:
 
-| Environment | Base URL |
+| **Environment** | **Base URL*** |
 |-------------|----------|
-Production    | https://api.mymugshop.ca |
+|**Production**    | https://api.mymugshop.ca |
+|**Mock Server URL** | https://virtserver.swaggerhub.com/GharbySR/GharBySR/1.0.0 | 
+
+You can interact with API using any standard HTTP client (such as Postman and Swagger). 
 
 ## GharbyRS API Authentication
 Currently, the GharbySR API does not require authentication for accessing public endpoints. 
@@ -25,7 +26,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 
 ## GharbySR Endpoints
 
-| S.No | Endpoints | Description | Codes | Response | 
+| **S.No** | **Endpoints** | **Description** | **Codes** | **Response** | 
 |------|-----------|-------------|-------|----------|
 | 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
