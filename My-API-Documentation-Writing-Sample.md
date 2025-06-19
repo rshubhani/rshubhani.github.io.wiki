@@ -38,7 +38,7 @@ The GharbySR API is accessible via HTTPS at the below base URL:
 
 You can interact with API using any standard HTTP client (such as Postman and Swagger). 
 
-### GharbyRS API Authentication
+### GharbySR API Authentication
 Currently, the GharbySR API does not require authentication for accessing public endpoints. 
 
 ### Authentication Simulation
@@ -208,13 +208,13 @@ components:
 And then reused like this:
 
 <pre>
-responses:
-  '400':
-    description: Bad Request
-    content:
-      application/json:
-        schema:
-          $ref: '#/components/schemas/ErrorResponse'
+`responses:`
+  `'400':`
+    `description: Bad Request`
+    `content:`
+      `application/json:`
+        `schema:`
+          `$ref: '#/components/schemas/ErrorResponse'`
 </pre>
 
 
