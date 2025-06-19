@@ -5,30 +5,25 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
 # Sample GharbySR API Documentation
 ## Introduction
- --> what is GharbySR 
+Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic mugs and dinnerware. All products are sold exclusively through their online store, where customers can place orders and get real-time shipping updates. The company offers free delivery within Toronto and ships across Canada for a small fee.
+
+This document outlines the *Ghar by SR website API*, which supports the functionality of their online storefront.
+
+
+## How to connect to the Ghar By SR Api? 
+ 
+The GharbySR API is accessible via HTTPS at the below base URL: https://api.mymugshop.ca
+You can interact with API using any standard HTTP client (such as Postman and Swagger). 
+
+| Enviornment | Base URL |
+|-------------|----------|
+Production    | https://api.mymugshop.ca |
+
+## GharbyRS API Authentication
+Currently, the GharbySR API does not require authentication for accessing public endpoints such submitting orders and contact messages. 
 
 
 
-
-
-
-: what is API all about; use this API fofr ... finance managemnt of online stores....
-
-## How to connect to stripe api
-...to connect to stripe api, you need to use https://api.stripe.com base url
-
-you also need to register for an account on stripe.com, to be able to ahave full access...
-
-## How to authencticate to the stripe api
-
-go there ... do that... obtain stripe api
-
-stripe api supports the following types of authentication
-- bearer token ....
-
-give an example how it may look like
-
-authentication: 
 
 
 ## request and responses of strip api
