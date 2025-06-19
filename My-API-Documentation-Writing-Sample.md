@@ -4,7 +4,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 ## Table of Contents
 
 - [Introduction](#Introduction)
-- [Features Covered](#Features Covered in the API Document)
+- [Features Covered](#Features-Covered-in-the-API-Document)
 
 
 
