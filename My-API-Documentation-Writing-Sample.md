@@ -7,7 +7,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 - [Features Covered](#Features-Covered-in-the-API-Document)
 - [How to connect to the Ghar By SR API](#How-to-connect-to-the-Ghar-By-SR-API)
 - [GharbySR Endpoints](#GharbySR-Endpoints)
-- [What I Leaned in this project](#What-I-Leaned-in-this-project)
+- [What I Learned in this project](#What-I-Learned-in-this-project)
 - [Using Reusable Components in GharbySR API](#Using-Reusable-Components-in-GharbySR-API)
 
 # Sample GharbySR API Documentation
@@ -50,7 +50,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 200 OK | Successful |
+| GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 200 OK | Returns sales data in JSON format|
 | GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 401 Unauthorized| Missing or invalid API key|
 
 ### Error Response Example
@@ -62,7 +62,6 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 }
 </pre>
 
-##2
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
@@ -80,7 +79,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 ]
 </pre>
 
-##3
+
 | Endpoints | Description |
 |-----------|-------------|
 | POST/ orders | Submit orders for pickup or delivery |
@@ -88,14 +87,14 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 ### Request Body
 <pre>
 {
-  `"customerName": "Sarah Mistry",`
-  `"email": "sarah@example.com",`
-  `"address": "123 Queen St W, Toronto, ON",`
-  `"items": [`
-    `{ "productId": 1, "quantity": 2 },`
-    `{ "productId": 2, "quantity": 1 }`
-  `],`
-  `"deliveryMethod": "pickup"`
+  "customerName": "Sarah Mistry",
+  "email": "sarah@example.com",
+  "address": "123 Queen St W, Toronto, ON",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 1 }
+  ],
+  "deliveryMethod": "pickup"
 }
 </pre>
 
@@ -116,7 +115,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 </pre>
 
 
-##5
+
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
 | 3 | 'POST'/ contact| Submit a contact inquiry |
@@ -124,23 +123,23 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 ### Request Body
 <pre>
 {
-  `"name": "John Doe",`
-  `"email": "john@example.com",`
-  `"message": "Do you do custom mug designs?"`
+  "name": "John Doe",
+  "email": "john@example.com",
+  "message": "Do you do custom mug designs?"
 }
 </pre>
 
-##6
+
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| POST/ contact| Submit orders for pickup or delivery | 201 Created| Message received successfully |
-| POST/ contact| Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
-| POST/ contact| Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
+| POST/ contact| Submit a contact inquiry | 201 Created| Message received successfully |
+| POST/ contact| Submit a contact inquiry | 400 Bad Request | Missing required fields |
+| POST/ contact| Submit a contact inquiry | 500 Internal Server Error | Failed to submit |
 
 ### Response Example
 <pre>
 {
-  `"message": "Thanks for contacting us. We’ll get back to you soon!"`
+  "message": "Thanks for contacting us. We’ll get back to you soon!"
 }
 </pre>
 
