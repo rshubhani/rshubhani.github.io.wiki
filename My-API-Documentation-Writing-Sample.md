@@ -3,7 +3,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
 ## Table of Contents
 
-## 1. [Introduction](#Introduction)
+- [Introduction](#Introduction)
 - [Features Covered](#Features-Covered-in-the-API-Document)
 - [How to connect to the Ghar By SR API](#How-to-connect-to-the-Ghar-By-SR-API)
 - [GharbySR Endpoints](#GharbySR-Endpoints)
@@ -48,7 +48,6 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 
 ## GharbySR Endpoints
 
-##1
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 200 OK | Successful |
