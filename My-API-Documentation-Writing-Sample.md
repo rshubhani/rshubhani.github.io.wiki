@@ -13,7 +13,7 @@ This document outlines the Ghar by SR website API, which supports the functional
  
 The GharbySR API is accessible via HTTPS at the below base URL:
 
-| **Environment** | **Base URL*** |
+| Environment | Base URL |
 |-------------|----------|
 |**Production**    | https://api.mymugshop.ca |
 |**Mock Server URL** | https://virtserver.swaggerhub.com/GharbySR/GharBySR/1.0.0 | 
