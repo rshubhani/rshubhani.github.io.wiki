@@ -26,7 +26,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 ## GharbySR Endpoints
 
 | S.No | Endpoints | Description | Codes | Response | 
-|------||-----------|-------------|-------|----------|
+|------|-----------|-------------|-------|----------|
 | 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
 ### Response Example
