@@ -5,7 +5,8 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
 - [Introduction](#Introduction)
 - [Features Covered](#Features-Covered-in-the-API-Document)
-
+- [How to connect to the Ghar By SR API](#How-to-connect-to-the-Ghar-By-SR-API)
+- [GharbySR Endpoints](#GharbySR-Endpoints)
 
 
 # Sample GharbySR API Documentation
@@ -14,8 +15,16 @@ Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic 
 
 This document outlines the Ghar by SR website API, which supports the functionality of their online storefront.
 
-
 ## Features Covered in the API Document
+- OpenAPI 3.0 YAML specification
+- Endpoints explained for:
+  - Viewing products (`GET /products`)
+  - Submitting orders (`POST /orders`)
+  - Contacting support (`POST /contact`)
+  - Admin-only reports (`GET /admin/reports`)
+- Standardized error responses using reusable schema
+- Use of `ApiKeyAuth` for simulating secure endpoints
+
 
 ## How to connect to the Ghar By SR API? 
  
@@ -28,9 +37,14 @@ The GharbySR API is accessible via HTTPS at the below base URL:
 
 You can interact with API using any standard HTTP client (such as Postman and Swagger). 
 
-## GharbyRS API Authentication
+### GharbyRS API Authentication
 Currently, the GharbySR API does not require authentication for accessing public endpoints. 
 
+### Authentication Simulation
+The '/admin/reports' endpoint simulates and admin-only route using an API key. Clients must include the below header: 
+
+'''X-API-Key: your-api-key-here'''
+> Note: This is for documentation purposes only — no real validation occurs.
 
 ## GharbySR Endpoints
 
