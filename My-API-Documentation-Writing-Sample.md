@@ -48,12 +48,13 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 
 ## GharbySR Endpoints
 
+##1
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 200 OK | Successful |
 | GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 401 Unauthorized| Missing or invalid API key|
 
-### Error Response
+### Error Response Example
 <pre>
 {
   "status": 401,
@@ -62,6 +63,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 }
 </pre>
 
+##2
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
@@ -79,6 +81,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 ]
 </pre>
 
+##3
 | Endpoints | Description |
 |-----------|-------------|
 | POST/ orders | Submit orders for pickup or delivery |
@@ -97,6 +100,8 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 }
 </pre>
 
+
+##4
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | POST/ orders | Submit orders for pickup or delivery | 201 Created| Order placed successfully |
@@ -111,6 +116,8 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 }
 </pre>
 
+
+##5
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
 | 3 | 'POST'/ contact| Submit a contact inquiry |
@@ -124,7 +131,7 @@ The '/admin/reports' endpoint simulates an admin-only route using an API key. Cl
 }
 </pre>
 
-
+##6
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
 | POST/ contact| Submit orders for pickup or delivery | 201 Created| Message received successfully |
