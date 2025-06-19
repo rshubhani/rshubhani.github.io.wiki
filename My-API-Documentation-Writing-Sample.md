@@ -70,7 +70,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 | 2 | POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
-`<pre>`
+<pre>
 `{`
   `"customerName": "Sarah Mistry",`
   `"email": "sarah@example.com",`
@@ -81,7 +81,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
   `],`
   `"deliveryMethod": "pickup"`
 `}`
-`</pre>`
+</pre>
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
@@ -103,11 +103,11 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 ### Request Body
 <pre>
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "message": "Do you do custom mug designs?"
-}
+`{`
+  `"name": "John Doe",`
+  `"email": "john@example.com",`
+  `"message": "Do you do custom mug designs?"`
+`}`
 </pre>
 
 
@@ -119,9 +119,9 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 ### Response Example
 <pre>
-{
-  "message": "Thanks for contacting us. We’ll get back to you soon!"
-}
+`{`
+  `"message": "Thanks for contacting us. We’ll get back to you soon!"`
+`}`
 </pre>
 
 
@@ -134,39 +134,39 @@ The Product schema defines what each ceramic mug should look like. It's used by 
 Example Product Response:
 
 <pre> 
-{
-  "id": 1,
-  "name": "Speckled Blue Mug",
-  "price": 35.00,
-  "stock": 12,
-  "description": "Handmade mug with a speckled glaze and curved handle"
-}
+`{`
+  `"id": 1,`
+  `"name": "Speckled Blue Mug",`
+  `"price": 35.00,`
+  `"stock": 12,`
+  `"description": "Handmade mug with a speckled glaze and curved handle"`
+`}`
 </pre>
 
 Instead of repeating this structure everywhere, it’s defined once in:
 
 <pre>
-components:
-  schemas:
-    Product:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        price:
-          type: number
-        stock:
-          type: integer
-        description:
-          type: string
+`components:`
+  `schemas:`
+    `Product:`
+      `type: object`
+      `properties:`
+        `id:`
+          `type: integer`
+        `name:`
+          `type: string`
+        `price:`
+          `type: number`
+        `stock:`
+          `type: integer`
+        `description:`
+          `type: string`
 </pre>
 
 Then reused using:
 
 <pre>
-$ref: '#/components/schemas/Product' 
+`$ref: '#/components/schemas/Product' `
 </pre>
 
 So if the structure ever changes we only need to update it in one place.
@@ -177,32 +177,32 @@ The API also defines a reusable ErrorResponse schema to standardize how errors a
 Example Error Response:
 
 <pre>
-{
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Missing required field: email"
-}
+`{`
+  `"status": 400,`
+  `"error": "Bad Request",`
+  `"message": "Missing required field: email"`
+`}`
 </pre>
 This format is consistent across all endpoints where an error might occur — for example, in POST /orders, POST /contact, or GET /admin/reports.
 
 Here’s how it's defined:
 
 <pre>
-components:
-  schemas:
-    ErrorResponse:
-      type: object
-      properties:
-        status:
-          type: integer
-        error:
-          type: string
-        message:
-          type: string
-      example:
-        status: 400
-        error: "Bad Request"
-        message: "Missing required field: email"
+`components:`
+  `schemas:`
+    `ErrorResponse:`
+      `type: object`
+      `properties:`
+        `status:`
+          `type: integer`
+        `error:`
+          `type: string`
+        `message:`
+          `type: string`
+      `example:`
+        `status: 400`
+        `error: "Bad Request"`
+        `message: "Missing required field: email"`
 </pre>
 
 And then reused like this:
