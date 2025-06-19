@@ -18,13 +18,13 @@ This document outlines the Ghar by SR website API, which supports the functional
 
 ## Features Covered in the API Document
 - OpenAPI 3.0 YAML specification
+- Use of `ApiKeyAuth` for simulating secure endpoints
 - Endpoints explained for:
   - Viewing products (`GET /products`)
   - Submitting orders (`POST /orders`)
   - Contacting support (`POST /contact`)
   - Admin-only reports (`GET /admin/reports`)
 - Standardized error responses using reusable schema
-- Use of `ApiKeyAuth` for simulating secure endpoints
 
 
 ## How to connect to the Ghar By SR API? 
@@ -54,15 +54,15 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 ### Response Example
 <pre>
-[
-  {
-    "id": 1,
-    "name": "Speckled Blue Mug",
-    "price": 35.00,
-    "stock": 12,
-    "description": "Handmade mug with a speckled glaze and curved handle"
-  }
-]
+`[`
+  `{`
+    `"id": 1,`
+    `"name": "Speckled Blue Mug",`
+    `"price": 35.00,`
+    `"stock": 12,`
+    `"description": "Handmade mug with a speckled glaze and curved handle"`
+  `}`
+`]`
 </pre>
 
 | S.No | Endpoints | Description |
@@ -70,18 +70,18 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 | 2 | POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
-<pre>
-{
-  "customerName": "Sarah Mistry",
-  "email": "sarah@example.com",
-  "address": "123 Queen St W, Toronto, ON",
-  "items": [
-    { "productId": 1, "quantity": 2 },
-    { "productId": 2, "quantity": 1 }
-  ],
-  "deliveryMethod": "pickup"
-}
-</pre>
+`<pre>`
+`{`
+  `"customerName": "Sarah Mistry",`
+  `"email": "sarah@example.com",`
+  `"address": "123 Queen St W, Toronto, ON",`
+  `"items": [`
+    `{ "productId": 1, "quantity": 2 },`
+    `{ "productId": 2, "quantity": 1 }`
+  `],`
+  `"deliveryMethod": "pickup"`
+`}`
+`</pre>`
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
