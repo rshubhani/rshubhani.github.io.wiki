@@ -4,6 +4,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 ## Table of Contents
 
 - [Introduction](#Introduction)
+- [Features Covered](#Features Covered in the API Document)
 
 
 
@@ -14,7 +15,7 @@ Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic 
 This document outlines the Ghar by SR website API, which supports the functionality of their online storefront.
 
 
-## Features covered in the API document
+## Features Covered in the API Document
 
 ## How to connect to the Ghar By SR API? 
  
