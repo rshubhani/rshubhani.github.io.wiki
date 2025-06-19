@@ -7,7 +7,8 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 - [Features Covered](#Features-Covered-in-the-API-Document)
 - [How to connect to the Ghar By SR API](#How-to-connect-to-the-Ghar-By-SR-API)
 - [GharbySR Endpoints](#GharbySR-Endpoints)
-
+- [What I Leaned in this project](#What-I-Leaned-in-this-project)
+- [Using Reusable Components in GharbySR API](#Using-Reusable-Components-in-GharbySR-API)
 
 # Sample GharbySR API Documentation
 ## Introduction
@@ -49,7 +50,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | S.No | Endpoints | Description | Codes | Response | 
 |------|-----------|-------------|-------|----------|
-| 1 | 'GET' / products | Returns a list of available ceramic mugs | '200 OK' | Products returned successfully |
+| 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
 ### Response Example
 <pre>
@@ -66,7 +67,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
-| 2 | 'POST'/ orders | Submit orders for pickup or delivery |
+| 2 | POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
 <pre>
@@ -84,9 +85,9 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| 'POST'/ orders | Submit orders for pickup or delivery | '201' Created| Order placed successfully |
-| 'POST'/ orders | Submit orders for pickup or delivery | '400' Bad Request | Missing required fields like emails or items |
-| 'POST'/ orders | Submit orders for pickup or delivery | '500' Internal Server Error | Something went wrong on the server |
+| POST/ orders | Submit orders for pickup or delivery | 201 Created| Order placed successfully |
+| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields like emails or items |
+| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Something went wrong on the server |
 
 ### Response Example
 <pre>
@@ -112,9 +113,9 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| 'POST'/ orders | Submit orders for pickup or delivery | '201' Created| Message received successfully |
-| 'POST'/ orders | Submit orders for pickup or delivery | '400' Bad Request | Missing required fields |
-| 'POST'/ orders | Submit orders for pickup or delivery | '500' Internal Server Error | Failed to submit |
+| POST/ orders | Submit orders for pickup or delivery | 201 Created| Message received successfully |
+| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
+| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
 
 ### Response Example
 <pre>
@@ -124,5 +125,99 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 </pre>
 
 
+# Using Reusable Components in GharbySR API
+To keep the API documentation clean, resuable components were defined in Open API specification under the components section. These componenst include schemas for product data and error responses, which are used across multiple endpoints.
 
+### Product Schema (used in successful responses)
+The Product schema defines what each ceramic mug should look like. It's used by the GET /products endpoint to return a list of products.
+
+Example Product Response:
+
+<pre> 
+{
+  "id": 1,
+  "name": "Speckled Blue Mug",
+  "price": 35.00,
+  "stock": 12,
+  "description": "Handmade mug with a speckled glaze and curved handle"
+}
+</pre>
+
+Instead of repeating this structure everywhere, it’s defined once in:
+
+<pre>
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+        description:
+          type: string
+
+Then reused using:
+
+$ref: '#/components/schemas/Product' 
+</pre>
+
+So if the structure ever changes we only need to update it in one place.
+
+### ErrorResponse Schema (used in all error responses)
+The API also defines a reusable ErrorResponse schema to standardize how errors are returned from any endpoint.
+
+Example Error Response:
+
+<pre>
+{
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Missing required field: email"
+}
+</pre>
+This format is consistent across all endpoints where an error might occur — for example, in POST /orders, POST /contact, or GET /admin/reports.
+
+Here’s how it's defined:
+
+<pre>
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+      example:
+        status: 400
+        error: "Bad Request"
+        message: "Missing required field: email"
+
+And then reused like this:
+
+responses:
+  '400':
+    description: Bad Request
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/ErrorResponse'
+</pre>
+
+
+# What I Leaned in this Project
+As a tech writer expanding into API documentation, this project helped me:
+
+- Understand the structure of OpenAPI specifications
+- Practice writing request/response bodies and examples
+- Learn to define reusable components like schemas and error
 
