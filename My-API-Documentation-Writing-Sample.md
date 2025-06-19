@@ -10,19 +10,63 @@ Ghar by SR is a Canadian-based e-commerce shop specializing in handmade ceramic 
 This document outlines the *Ghar by SR website API*, which supports the functionality of their online storefront.
 
 
-## How to connect to the Ghar By SR Api? 
+## How to connect to the Ghar By SR API? 
  
 The GharbySR API is accessible via HTTPS at the below base URL: https://api.mymugshop.ca
 You can interact with API using any standard HTTP client (such as Postman and Swagger). 
 
-| Enviornment | Base URL |
+| Environment | Base URL |
 |-------------|----------|
 Production    | https://api.mymugshop.ca |
 
 ## GharbyRS API Authentication
-Currently, the GharbySR API does not require authentication for accessing public endpoints such submitting orders and contact messages. 
+Currently, the GharbySR API does not require authentication for accessing public endpoints. 
 
 
+## GharbySR Endpoints
+
+| S.No | Endpoints | Description | Codes | Response | 
+|------||-----------|-------------|-------|----------|
+| 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
+
+### Response Example
+[
+  {
+    "id": 1,
+    "name": "Speckled Blue Mug",
+    "price": 35.00,
+    "stock": 12,
+    "description": "Handmade mug with a speckled glaze and curved handle"
+  }
+]
+
+| S.No | Endpoints | Description |
+|------|-----------|-------------|
+| 1 | POST/ orders | Submit orders for pickup or delivery |
+
+### Request Body
+{
+  "customerName": "Sarah Mistry",
+  "email": "sarah@example.com",
+  "address": "123 Queen St W, Toronto, ON",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 1 }
+  ],
+  "deliveryMethod": "pickup"
+}
+
+| Endpoints | Description | Codes | Response | 
+|-----------|-------------|-------|----------|
+| POST/ orders | Submit orders for pickup or delivery | 201 Created| Order placed successfully |
+| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields like emails or items |
+| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Something went wrong on the server |
+
+### Response Example
+{
+  "message": "Order placed successfully",
+  "orderId": 12345
+}
 
 
 
