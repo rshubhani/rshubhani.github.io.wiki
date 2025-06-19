@@ -42,19 +42,32 @@ You can interact with API using any standard HTTP client (such as Postman and Sw
 Currently, the GharbySR API does not require authentication for accessing public endpoints. 
 
 ### Authentication Simulation
-The '/admin/reports' endpoint simulates and admin-only route using an API key. Clients must include the below header: 
+The '/admin/reports' endpoint simulates an admin-only route using an API key. Clients must include the below header: 
 'X-API-Key: your-api-key-here'
 > Note: This is for documentation purposes only — no real validation occurs.
 
 ## GharbySR Endpoints
 
-| S.No | Endpoints | Description | Codes | Response | 
-|------|-----------|-------------|-------|----------|
-| 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
+| Endpoints | Description | Codes | Response | 
+|-----------|-------------|-------|----------|
+| GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 200 OK | Successful |
+| GET / admin/report| This endpoint returns basic sales reports and is secured using an API key | 401 Unauthorized| Missing or invalid API key|
+
+### Error Response
+{
+  "status": 401,
+  "error": "Unauthorized",
+  "message": "Missing or invalid API key"
+}
+
+
+| Endpoints | Description | Codes | Response | 
+|-----------|-------------|-------|----------|
+| GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
 ### Response Example
 <pre>
-`[`
+[
   `{`
     `"id": 1,`
     `"name": "Speckled Blue Mug",`
@@ -62,16 +75,16 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
     `"stock": 12,`
     `"description": "Handmade mug with a speckled glaze and curved handle"`
   `}`
-`]`
+]
 </pre>
 
-| S.No | Endpoints | Description |
-|------|-----------|-------------|
-| 2 | POST/ orders | Submit orders for pickup or delivery |
+| Endpoints | Description |
+|-----------|-------------|
+| POST/ orders | Submit orders for pickup or delivery |
 
 ### Request Body
 <pre>
-`{`
+{
   `"customerName": "Sarah Mistry",`
   `"email": "sarah@example.com",`
   `"address": "123 Queen St W, Toronto, ON",`
@@ -80,7 +93,7 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
     `{ "productId": 2, "quantity": 1 }`
   `],`
   `"deliveryMethod": "pickup"`
-`}`
+}
 </pre>
 
 | Endpoints | Description | Codes | Response | 
@@ -103,30 +116,30 @@ The '/admin/reports' endpoint simulates and admin-only route using an API key. C
 
 ### Request Body
 <pre>
-`{`
+{
   `"name": "John Doe",`
   `"email": "john@example.com",`
   `"message": "Do you do custom mug designs?"`
-`}`
+}
 </pre>
 
 
 | Endpoints | Description | Codes | Response | 
 |-----------|-------------|-------|----------|
-| POST/ orders | Submit orders for pickup or delivery | 201 Created| Message received successfully |
-| POST/ orders | Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
-| POST/ orders | Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
+| POST/ contact| Submit orders for pickup or delivery | 201 Created| Message received successfully |
+| POST/ contact| Submit orders for pickup or delivery | 400 Bad Request | Missing required fields |
+| POST/ contact| Submit orders for pickup or delivery | 500 Internal Server Error | Failed to submit |
 
 ### Response Example
 <pre>
-`{`
+{
   `"message": "Thanks for contacting us. We’ll get back to you soon!"`
-`}`
+}
 </pre>
 
 
 # Using Reusable Components in GharbySR API
-To keep the API documentation clean, resuable components were defined in Open API specification under the components section. These componenst include schemas for product data and error responses, which are used across multiple endpoints.
+To keep the API documentation clean, reusable components were defined in Open API specification under the components section. These components include schemas for product data and error responses, which are used across multiple endpoints.
 
 ### Product Schema (used in successful responses)
 The Product schema defines what each ceramic mug should look like. It's used by the GET /products endpoint to return a list of products.
@@ -134,13 +147,13 @@ The Product schema defines what each ceramic mug should look like. It's used by 
 Example Product Response:
 
 <pre> 
-`{`
+{
   `"id": 1,`
   `"name": "Speckled Blue Mug",`
   `"price": 35.00,`
   `"stock": 12,`
   `"description": "Handmade mug with a speckled glaze and curved handle"`
-`}`
+}
 </pre>
 
 Instead of repeating this structure everywhere, it’s defined once in:
@@ -166,7 +179,7 @@ Instead of repeating this structure everywhere, it’s defined once in:
 Then reused using:
 
 <pre>
-`$ref: '#/components/schemas/Product' `
+$ref: '#/components/schemas/Product' 
 </pre>
 
 So if the structure ever changes we only need to update it in one place.
@@ -177,11 +190,11 @@ The API also defines a reusable ErrorResponse schema to standardize how errors a
 Example Error Response:
 
 <pre>
-`{`
+{
   `"status": 400,`
   `"error": "Bad Request",`
   `"message": "Missing required field: email"`
-`}`
+}
 </pre>
 This format is consistent across all endpoints where an error might occur — for example, in POST /orders, POST /contact, or GET /admin/reports.
 
@@ -218,7 +231,7 @@ And then reused like this:
 </pre>
 
 
-# What I Leaned in this Project
+# What I Learned in this Project
 As a tech writer expanding into API documentation, this project helped me:
 
 - Understand the structure of OpenAPI specifications
