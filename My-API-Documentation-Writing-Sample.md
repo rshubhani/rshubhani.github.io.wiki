@@ -3,7 +3,7 @@ Swaggerhub API URL : https://app.swaggerhub.com/apis/GharbySR/GharBySR/1.0.0
 
 ## Table of Contents
 
-- [Introduction](#Introduction)
+## 1. [Introduction](#Introduction)
 - [Features Covered](#Features-Covered-in-the-API-Document)
 - [How to connect to the Ghar By SR API](#How-to-connect-to-the-Ghar-By-SR-API)
 - [GharbySR Endpoints](#GharbySR-Endpoints)
