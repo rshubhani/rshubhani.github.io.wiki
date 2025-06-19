@@ -30,6 +30,7 @@ Currently, the GharbySR API does not require authentication for accessing public
 | 1 | GET / products | Returns a list of available ceramic mugs | 200 OK | Products returned successfully |
 
 ### Response Example
+<pre> '''
 [
   {
     "id": 1,
@@ -38,7 +39,8 @@ Currently, the GharbySR API does not require authentication for accessing public
     "stock": 12,
     "description": "Handmade mug with a speckled glaze and curved handle"
   }
-]
+]'''
+</pre>
 
 | S.No | Endpoints | Description |
 |------|-----------|-------------|
